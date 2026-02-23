@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Movie Details</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <h1>Movie Details</h1>
+  <div id="movieDetails"></div>
+
+  <script>
+    const apiKey = '5c9e9610';
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const movieID = localStorage.getItem("movieID");
+
+      if (!movieID) {
+        document.getElementById("movieDetails").innerHTML = "<h2>No movie selected</h2>";
+        return;
+      }
+
+      fetch(`https://www.omdbapi.com/?apikey=${apiKey}&i=${movieID}`)
+        .then(res => res.json())
+        .then(movie => renderMovieDetails(movie))
+        .catch(err => console.log(err));
+    });
+
+    function renderMovieDetails(movie) {
+      const container = document.getElementById("movieDetails");
+
+      container.innerHTML = `
+        <div class="movie-card">
+          <h2>${movie.Title}</h2>
+          <img src="${movie.Poster !== 'N/A' ? movie.Poster : 'https://via.placeholder.com/300x450?text=No+Image'}" />
+          <p><b>Year:</b> ${movie.Year}</p>
+          <p><b>Genre:</b> ${movie.Genre}</p>
+          <p><b>Plot:</b> ${movie.Plot}</p>
+          <p><b>IMDB Rating:</b> ${movie.imdbRating}</p>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
